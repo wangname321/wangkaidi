@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS选择器全面指南</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+        
+        header {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            background: #4a69bd;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #4a69bd;
+            border-bottom: 2px solid #4a69bd;
+            padding-bottom: 5px;
+            margin: 20px 0 15px;
+        }
+        
+        h3 {
+            color: #1e3799;
+            margin: 15px 0 10px;
+        }
+        
+        .sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-list {
+            list-style: none;
+        }
+        
+        .nav-list li {
+            margin-bottom: 10px;
+        }
+        
+        .nav-list a {
+            display: block;
+            padding: 10px;
+            background: #eaf0ff;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #1e3799;
+            transition: background 0.3s;
+        }
+        
+        .nav-list a:hover {
+            background: #d1d9ff;
+        }
+        
+        .example {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #4a69bd;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .demo-box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .demo-element {
+            padding: 10px;
+            margin: 5px 0;
+            background: #eaf0ff;
+            border: 1px solid #d1d9ff;
+            border-radius: 3px;
+        }
+        
+        .demo-element:hover {
+            background: #d1d9ff;
+        }
+        
+        .highlight {
+            background: #ffeaa7 !important;
+        }
+        
+        .demo-form input:valid {
+            border: 2px solid #2ecc71;
+        }
+        
+        .demo-form input:invalid {
+            border: 2px solid #e74c3c;
+        }
+        
+        .priority-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .priority-table th, .priority-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .priority-table th {
+            background: #4a69bd;
+            color: white;
+        }
+        
+        .priority-table tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        
+        code {
+            background: #f8f9fa;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        /* 演示样式 */
+        .demo-box p:first-child {
+            color: #e74c3c;
+        }
+        
+        .demo-box p:last-child {
+            color: #2ecc71;
+        }
+        
+        .demo-box p:nth-child(2) {
+            color: #3498db;
+        }
+        
+        .demo-box a:link {
+            color: #1e3799;
+        }
+        
+        .demo-box a:visited {
+            color: #8e44ad;
+        }
+        
+        .demo-form input:focus {
+            outline: none;
+            box-shadow: 0 0 5px #4a69bd;
+        }
+        
+        .demo-box::before {
+            content: "演示区域: ";
+            font-weight: bold;
+            color: #4a69bd;
+        }
+        
+        .demo-element::first-letter {
+            font-size: 150%;
+            color: #4a69bd;
+        }
+        
+        .special[data-type="important"] {
+            border: 2px solid #e74c3c;
+        }
+        
+        .demo-box p::selection {
+            background: #ffeaa7;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CSS选择器全面指南</h1>
+            <p>掌握CSS选择器，精准控制页面样式</p>
+        </header>
+        
+        <aside class="sidebar">
+            <h2>选择器目录</h2>
+            <ul class="nav-list">
+                <li><a href="#basic">基本选择器</a></li>
+                <li><a href="#combinator">组合选择器</a></li>
+                <li><a href="#attribute">属性选择器</a></li>
+                <li><a href="#pseudo-class">伪类选择器</a></li>
+                <li><a href="#pseudo-element">伪元素选择器</a></li>
+                <li><a href="#priority">优先级与继承</a></li>
+            </ul>
+            
+            <div class="example">
+                <h3>快速参考</h3>
+                <p><code>p</code> - 元素选择器</p>
+                <p><code>.class</code> - 类选择器</p>
+                <p><code>#id</code> - ID选择器</p>
+                <p><code>div p</code> - 后代选择器</p>
+                <p><code>div > p</code> - 子元素选择器</p>
+                <p><code>a:hover</code> - 伪类选择器</p>
+                <p><code>p::before</code> - 伪元素选择器</p>
+            </div>
+        </aside>
+        
+        <main class="content">
+            <section id="basic">
+                <h2>基本选择器</h2>
+                
+                <h3>元素选择器</h3>
+                <p>通过元素名称选择元素</p>
+                <div class="example">
+                    <code>p { color: red; }</code>
+                    <p>选择所有&lt;p&gt;元素</p>
+                </div>
+                
+                <h3>类选择器</h3>
+                <p>通过class属性选择元素</p>
+                <div class="example">
+                    <code>.highlight { background: yellow; }</code>
+                    <p>选择所有class="highlight"的元素</p>
+                </div>
+                
+                <h3>ID选择器</h3>
+                <p>通过id属性选择元素</p>
+                <div class="example">
+                    <code>#header { height: 100px; }</code>
+                    <p>选择id="header"的元素</p>
+                </div>
+                
+                <h3>通配符选择器</h3>
+                <p>选择所有元素</p>
+                <div class="example">
+                    <code>* { margin: 0; padding: 0; }</code>
+                    <p>选择页面中的所有元素</p>
+                </div>
+                
+                <div class="demo-box">
+                    <p>这是一个段落元素</p>
+                    <div class="highlight">这是一个有highlight类的元素</div>
+                    <div id="special">这是一个ID为special的元素</div>
+                    <span>这是一个span元素</span>
+                </div>
+            </section>
+            
+            <section id="combinator">
+                <h2>组合选择器</h2>
+                
+                <h3>后代选择器</h3>
+                <p>使用空格选择所有后代元素</p>
+                <div class="example">
+                    <code>div p { color: blue; }</code>
+                    <p>选择所有在&lt;div&gt;内部的&lt;p&gt;元素</p>
+                </div>
+                
+                <h3>子元素选择器</h3>
+                <p>使用>选择直接子元素</p>
+                <div class="example">
+                    <code>div > p { color: green; }</code>
+                    <p>选择所有作为&lt;div&gt;直接子元素的&lt;p&gt;元素</p>
+                </div>
+                
+                <h3>相邻兄弟选择器</h3>
+                <p>使用+选择紧接在另一元素后的元素</p>
+                <div class="example">
+                    <code>h2 + p { font-weight: bold; }</code>
+                    <p>选择紧接在&lt;h2&gt;后面的&lt;p&gt;元素</p>
+                </div>
+                
+                <h3>一般兄弟选择器</h3>
+                <p>使用~选择所有在指定元素后的同级元素</p>
+                <div class="example">
+                    <code>h2 ~ p { color: purple; }</code>
+                    <p>选择所有在&lt;h2&gt;后面的同级&lt;p&gt;元素</p>
+                </div>
+                
+                <h3>群组选择器</h3>
+                <p>使用,同时匹配多个选择器</p>
+                <div class="example">
+                    <code>h1, h2, h3 { font-family: Arial; }</code>
+                    <p>选择所有&lt;h1&gt;, &lt;h2&gt;和&lt;h3&gt;元素</p>
+                </div>
+            </section>
+            
+            <section id="attribute">
+                <h2>属性选择器</h2>
+                
+                <h3>存在属性选择器</h3>
+                <div class="example">
+                    <code>[disabled] { opacity: 0.6; }</code>
+                    <p>选择所有带有disabled属性的元素</p>
+                </div>
+                
+                <h3>精确匹配选择器</h3>
+                <div class="example">
+                    <code>[type="submit"] { background: blue; }</code>
+                    <p>选择所有type属性值为"submit"的元素</p>
+                </div>
+                
+                <h3>包含/开头/结尾匹配</h3>
+                <div class="example">
+                    <code>[class*="btn"]</code> - 包含"btn"<br>
+                    <code>[href^="https"]</code> - 以"https"开头<br>
+                    <code>[src$=".jpg"]</code> - 以".jpg"结尾
+                </div>
+                
+                <div class="demo-box">
+                    <button disabled>禁用按钮</button>
+                    <button type="submit">提交按钮</button>
+                    <button class="btn-primary">主要按钮</button>
+                    <a href="https://example.com">安全链接</a>
+                    <a href="http://example.com">普通链接</a>
+                </div>
+            </section>
+            
+            <section id="pseudo-class">
+                <h2>伪类选择器</h2>
+                
+                <h3>用户交互伪类</h3>
+                <div class="example">
+                    <code>a:hover { color: red; }</code> - 鼠标悬停时<br>
+                    <code>button:active { transform: scale(0.98); }</code> - 激活时<br>
+                    <code>input:focus { border-color: blue; }</code> - 获得焦点时
+                </div>
+                
+                <h3>链接状态伪类</h3>
+                <div class="example">
+                    <code>a:link { color: blue; }</code> - 未访问链接<br>
+                    <code>a:visited { color: purple; }</code> - 已访问链接
+                </div>
+                
+                <h3>表单状态伪类</h3>
+                <div class="example">
+                    <code>input:disabled</code> - 禁用状态<br>
+                    <code>input:checked</code> - 选中状态<br>
+                    <code>input:valid</code> - 输入有效时<br>
+                    <code>input:invalid</code> - 输入无效时
+                </div>
+                
+                <h3>结构伪类</h3>
+                <div class="example">
+                    <code>li:first-child</code> - 第一个子元素<br>
+                    <code>li:last-child</code> - 最后一个子元素<br>
+                    <code>li:nth-child(2n)</code> - 偶数子元素<br>
+                    <code>div:empty</code> - 空元素
+                </div>
+                
+                <div class="demo-box">
+                    <a href="#pseudo-class">测试链接（点击后查看visited状态）</a>
+                    
+                    <div class="demo-form">
+                        <input type="text" placeholder="焦点状态" style="padding: 5px; width: 100%; margin: 5px 0;">
+                        <input type="email" placeholder="输入有效邮箱" style="padding: 5px; width: 100%; margin: 5px 0;">
+                    </div>
+                    
+                    <ul>
+                        <li>列表项 1</li>
+                        <li>列表项 2</li>
+                        <li>列表项 3</li>
+                        <li>列表项 4</li>
+                        <li>列表项 5</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="pseudo-element">
+                <h2>伪元素选择器</h2>
+                
+                <h3>::before 和 ::after</h3>
+                <div class="example">
+                    <code>p::before { content: "→ "; }</code> - 在内容前插入<br>
+                    <code>p::after { content: "!"; }</code> - 在内容后插入
+                </div>
+                
+                <h3>::first-letter 和 ::first-line</h3>
+                <div class="example">
+                    <code>p::first-letter { font-size: 2em; }</code> - 首字母样式<br>
+                    <code>p::first-line { font-weight: bold; }</code> - 首行样式
+                </div>
+                
+                <h3>::selection</h3>
+                <div class="example">
+                    <code>::selection { background: yellow; }</code> - 选中文本样式
+                </div>
+                
+                <div class="demo-box">
+                    <p>这段文本演示了伪元素选择器的效果。尝试选中这段文本，可以看到选择样式的变化。伪元素允许我们为元素的特定部分设置样式。</p>
+                </div>
+            </section>
+            
+            <section id="priority">
+                <h2>优先级与继承</h2>
+                
+                <h3>优先级计算规则</h3>
+                <p>优先级由选择器的特异性决定，计算规则如下：</p>
+                
+                <table class="priority-table">
+                    <tr>
+                        <th>选择器类型</th>
+                        <th>示例</th>
+                        <th>特异性值</th>
+                    </tr>
+                    <tr>
+                        <td>内联样式</td>
+                        <td>style="color: red;"</td>
+                        <td>1000</td>
+                    </tr>
+                    <tr>
+                        <td>ID选择器</td>
+                        <td>#header</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>类/属性/伪类</td>
+                        <td>.class, [type], :hover</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>元素/伪元素</td>
+                        <td>p, ::before</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>通配符</td>
+                        <td>*</td>
+                        <td>0</td>
+                    </tr>
+                </table>
+                
+                <h3>优先级规则</h3>
+                <ul>
+                    <li>!important声明优先级最高</li>
+                    <li>特异性值高的样式优先</li>
+                    <li>相同特异性时，后定义的样式优先</li>
+                    <li>继承的样式优先级最低</li>
+                </ul>
+                
+                <div class="example">
+                    <code>#nav .item { }</code> - 特异性: 100 + 10 = 110<br>
+                    <code>div#nav ul li a { }</code> - 特异性: 100 + 1 + 1 + 1 + 1 = 104<br>
+                    <code>.item.link { }</code> - 特异性: 10 + 10 = 20<br>
+                    <code>div a { }</code> - 特异性: 1 + 1 = 2
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>CSS选择器全面指南 &copy; 2023 - 前端开发必备参考</p>
+        </footer>
+    </div>
+
+    <script>
+        // 添加一些交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const demoElements = document.querySelectorAll('.demo-element');
+            demoElements.forEach(el => {
+                el.addEventListener('click', () => {
+                    el.classList.toggle('highlight');
+                });
+            });
+            
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

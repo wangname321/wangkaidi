@@ -1,0 +1,15 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  background: #ededed; /* 偏灰白 */
+  z-index: 0;
+  overflow: hidden;
+}
+
+.dust-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  image-rendering: optimizeSpeed;
+}

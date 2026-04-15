@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" name="width=device-width , initial-scale=1.0">
+        <title> drawer</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="app">
+            <!-- 左侧：侧边栏（展示信息列表） -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h2>用户列表</h2>
+                    <span class="user-count">共 8 人</span>
+                </div>
+
+                <div class="user-list" id="userList">
+
+                </div>
+
+                <div class="sidebar-footer">
+                    <p>© 团队管理系统</p>
+                </div>
+            </aside>
+
+            <!-- 右侧：主要内容区（预览/占位） -->
+            <main class="main-content" id="main-content">
+                <div class="welcome-message">
+                    <h1>👋 欢迎回来</h1>
+                    <p>从左侧选择用户查看详细信息</p>
+                </div>
+            </main>
+
+            <!-- 抽屉：展示详细信息 -->
+             <div class="drawer-overlay" id="drawerOverlay">
+                <div class="drawer" id="drawer">
+                    <div class="drawer-header">
+                        <h3 class="drawerTitle">用户详情</h3>
+                        <button class="drawer-close" id="closeDrawer">❌</button>
+                    </div>
+                    <div class="drawer-body" id="drawerBody">
+                        <!-- 动态加载用户详情 -->
+                    </div>
+                    <div class="drawer-footer">
+                        <button class="btn btn-primary" id="editBtn">编辑</button>
+                        <button class="btn btn-secondary" id="closeBtn">关闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="js.js"></script>
+    </body>
+</html>

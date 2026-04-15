@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 背景层：偏灰白底色+灰尘（canvas） -->
+    <div class="bg">
+        <!-- 灰尘层（JS 绘制：不接收鼠标事件） -->
+        <canvas id="dustCanvas"class="dust-canvas" aria-hidden="true"></canvas>
+    </div>
+
+     <!-- 主题布局：左侧3D立方体 + 右侧登录表单 -->
+    <main class="page">
+
+        <!-- 左侧：3D立方体区域（Three.js / WebGL 后续挂载到这个容器里） -->
+         <section class="left" aria-label="Brand 3D">
+            <div class="cube-stage">
+                <!-- 3D 渲染挂载点（renderer.domElement append 到这里） -->
+                <div id="cubeMount"class="cube-mount" aria-hidden="true"></div>
+
+                <!-- 叠加文案（可选：如果你不想白字在3D面上，而是作为UI叠加） -->
+                <!-- <div class="cube-label"> YOUR TEXT</div> -->
+            </div>
+         </section>
+
+        <!-- 右侧：登录表单 -->
+        <section class="right" aria-label="Login">
+
+            <div class="login-card">
+
+                <header class="login-header">
+                    <h1 class="login-title">欢迎登录</h1>
+                    <p class="login-subtitle">请输入账号与密码</p>
+                </header>
+
+                <form class="login-form" id="loginForm" autocomplete="on" novalidate>
+
+                    <div class="field">
+                        <label for="username" class="label">
+                            <input type="text" id="username" class="input" name="username" autocomplete="username" inputmode="email" placeholder="name@example.com" required>
+                        </label>
+                    </div>
+
+                    <div class="field">
+                        <label for="password" class="label">
+                            <input type="password" id="password" class="input" name="password" autocomplete="current-password" placeholder="请输入密码" required>
+                        </label>
+                    </div>
+
+                    <div class="row">
+                        <label  class="checkbox">
+                            <input type="checkbox" name="remember">
+                            <span>记住我</span>
+                        </label>
+
+                        <a href="#" class="link" role="button">忘记密码</a>
+                    </div>
+                    <button class="btn" type="submit">登录</button>
+                    <p class="hint">登录即表示同意
+                        <a href="#" class="link">服务条款</a>与
+                        <a href="#" class="link">隐私政策</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 后续在 js/dust.js 里写灰尘层，在js/cube.js 里写立方体 -->
+    <script src="dust.js" defer></script>
+    <script src="cube.js" defer></script>
+</body>
+
+</html>

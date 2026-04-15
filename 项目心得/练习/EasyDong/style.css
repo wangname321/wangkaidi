@@ -1,0 +1,61 @@
+:root{
+    --bg-color:#0062ad;
+    --eye-left:0;
+    --eye-top:0;
+}
+html,body{
+    position:relative;
+    width:100%;
+    height:100%;
+    margin:0;
+    padding:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--bg-color);
+}
+.card{
+    position:relative;
+    width:450px;
+    background-color:white;
+    padding:12px;
+}
+.eye-container{
+    position:relative;
+    height:400px;
+    background:var(--bg-color);
+    display:flex;
+    align-items:center;
+    gap:4px;
+    padding:0 4px;
+}
+.eye{
+    position:relative;
+    width:225px;
+    height:225px;
+    background-color:white;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content: center;
+}
+.eye-pupils{
+    position:absolute;
+    left:var(--eye-left);
+    top:var(--eye-top);
+    width:64px;
+    height:64px;
+    background:black;
+    border-radius:50%;
+    box-shadow:rgba(100,100,111,.2) 0px 7px 29px 0px;
+    transform:translate(-50%,-50%);
+}
+.eye-box{
+    position:relative;
+    width:80%;
+    height:80%;
+}
+.info{
+    padding:12px 0;
+}

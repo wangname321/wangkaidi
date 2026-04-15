@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正方体页面结构</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 这是一个用于构建3D正方体的基础HTML结构 -->
+    <!-- 没有任何CSS装饰和JavaScript，只有纯粹的标签结构 -->
+
+    <!-- 场景容器：作为3D透视的根容器 -->
+    <div class="scene">
+        <!-- 立方体容器：所有面的父容器，负责整体旋转 -->
+        <div class="cube">
+            <!-- 六个面：分别代表正方体的前后左右上下 -->
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
+    </div>
+
+    <script src="js.js"></script>
+    <!-- 
+        命名说明：
+        - scene: 场景容器，用于设置perspective透视属性
+        - cube: 立方体容器，需要设置transform-style: preserve-3d
+        - face: 六个面，需要分别通过transform定位到正确位置
+        - front/back/left/right/top/bottom: 区分各个面的方向
+    -->
+</body>
+</html>

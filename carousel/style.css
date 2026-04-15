@@ -1,0 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0f2f5;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.35);
+}
+
+.carousel-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.slide {
+    flex: 0 0 100%;
+    height: 100%;
+}
+
+/* 纯色盒子们 */
+.slide-1 { background: linear-gradient(135deg, #FF6B6B, #C44141); }
+.slide-2 { background: linear-gradient(135deg, #4ECDC4, #2B9B92); }
+.slide-3 { background: linear-gradient(135deg, #FFB347, #F07C1A); }
+.slide-4 { background: linear-gradient(135deg, #9B59B6, #6C3483); }
+.slide-5 { background: linear-gradient(135deg, #3498DB, #1B4F8B); }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 54px;
+    height: 54px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    font-size: 42px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.btn-prev {
+    left: 24px;
+}
+
+.btn-next {
+    right: 24px;
+}
+
+.btn-prev::after {
+    content: '‹';
+}
+
+.btn-next::after {
+    content: '›';
+}
+
+@media (max-width: 640px) {
+    .carousel-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 32px;
+    }
+    .btn-prev { left: 12px; }
+    .btn-next { right: 12px; }
+}
